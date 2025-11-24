@@ -108,20 +108,61 @@ Page({
   addToCart() {
     const { product } = this.data;
     
-    // 使用全局状态管理添加到购物车
-    app.store.cart.addToCart({
-      id: product.id,
-      productName: product.productName,
-      coverImage: product.coverImage,
-      price: product.price,
-      quantity: 1,
-      selected: true
-    });
+    // 从本地存储获取购物车
+    let cart = wx.getStorageSync('cart') || [];
     
-    wx.showToast({
-      title: '已加入购物车',
-      icon: 'success'
-    });
+    // 检查商品是否已在购物车中
+    const existIndex = cart.findIndex(item => item.productId === product.id);
+    
+    if (existIndex > -1) {
+      // 如果已存在，数量+1
+      cart[existIndex].quantity += 1;
+      wx.showToast({
+        title: '已增加数量',
+        icon: 'success'
+      });
+    } else {
+      // 如果不存在，添加新商品
+      const newItem = {
+        id: Date.now(), // 使用时间戳作为唯一ID
+        productId: product.id,
+        productName: product.productName,
+        coverImage: product.coverImage,
+        spec: '默认规格',
+        price: product.price,
+        quantity: 1,
+        stock: product.stock || 99,
+        selected: false
+      };
+      cart.push(newItem);
+      wx.showToast({
+        title: '已加入购物车',
+        icon: 'success'
+      });
+    }
+    
+    // 保存到本地存储
+    wx.setStorageSync('cart', cart);
+    
+    // 更新购物车角标（如果有TabBar角标功能）
+    this.updateCartBadge(cart);
+  },
+  
+  /**
+   * 更新购物车角标
+   */
+  updateCartBadge(cart) {
+    const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    if (totalCount > 0) {
+      wx.setTabBarBadge({
+        index: 2, // 购物车是第3个Tab（索引为2）
+        text: totalCount > 99 ? '99+' : String(totalCount)
+      });
+    } else {
+      wx.removeTabBarBadge({
+        index: 2
+      });
+    }
   },
 
   /**

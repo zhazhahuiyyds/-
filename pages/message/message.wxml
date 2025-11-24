@@ -1,0 +1,50 @@
+<!-- 消息页面 -->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <text class="title">消息</text>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view scroll-y class="message-list" wx:if="{{conversations.length > 0}}">
+    <view 
+      class="message-item" 
+      wx:for="{{conversations}}" 
+      wx:key="id"
+      bindtap="openChat"
+      data-id="{{item.id}}"
+    >
+      <image src="{{item.avatar}}" mode="aspectFill" class="avatar"></image>
+      <view class="message-content">
+        <view class="message-header">
+          <text class="name">{{item.name}}</text>
+          <text class="time">{{item.time}}</text>
+        </view>
+        <view class="message-preview">
+          <text class="preview-text">{{item.lastMessage}}</text>
+          <view class="unread-badge" wx:if="{{item.unreadCount > 0}}">
+            {{item.unreadCount > 99 ? '99+' : item.unreadCount}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <image src="/images/empty-message.png" mode="aspectFit" class="empty-image"></image>
+    <text class="empty-text">暂无消息</text>
+    <button class="btn-contact" open-type="contact">
+      <text class="btn-icon">💬</text>
+      <text>联系客服</text>
+    </button>
+  </view>
+
+  <!-- 客服快捷入口 -->
+  <view class="quick-service">
+    <button class="service-btn" open-type="contact">
+      <text class="service-icon">👨‍💼</text>
+      <text class="service-text">在线客服</text>
+    </button>
+  </view>
+</view>

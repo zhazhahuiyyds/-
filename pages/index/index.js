@@ -50,9 +50,26 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    // 刷新购物车数量
-    if (app.store.user.checkLogin()) {
-      app.store.cart.updateCartCount();
+    // 刷新购物车角标
+    this.updateCartBadge();
+  },
+  
+  /**
+   * 更新购物车角标
+   */
+  updateCartBadge() {
+    const cart = wx.getStorageSync('cart') || [];
+    const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    
+    if (totalCount > 0) {
+      wx.setTabBarBadge({
+        index: 2,
+        text: totalCount > 99 ? '99+' : String(totalCount)
+      });
+    } else {
+      wx.removeTabBarBadge({
+        index: 2
+      });
     }
   },
 

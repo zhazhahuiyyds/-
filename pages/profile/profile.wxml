@@ -1,0 +1,113 @@
+<!-- 我的页面 -->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <image 
+        src="{{userInfo.avatar || '/images/avatar-default.png'}}" 
+        mode="aspectFill" 
+        class="avatar"
+        bindtap="editProfile"
+      ></image>
+      <view class="user-text">
+        <text class="nickname">{{userInfo.nickname || '点击登录'}}</text>
+        <text class="user-id" wx:if="{{userInfo.id}}">ID: {{userInfo.id}}</text>
+      </view>
+    </view>
+    <view class="vip-badge" wx:if="{{userInfo.isVip}}">
+      <text class="vip-icon">👑</text>
+      <text class="vip-text">VIP会员</text>
+    </view>
+  </view>
+
+  <!-- 订单入口 -->
+  <view class="order-section">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <view class="section-more" bindtap="goOrderList">
+        <text>全部订单</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="order-types">
+      <view class="order-type" bindtap="goOrderList" data-status="1">
+        <text class="type-icon">📦</text>
+        <text class="type-name">待发货</text>
+        <view class="type-badge" wx:if="{{orderCount.waitSend > 0}}">{{orderCount.waitSend}}</view>
+      </view>
+      <view class="order-type" bindtap="goOrderList" data-status="2">
+        <text class="type-icon">🚚</text>
+        <text class="type-name">待收货</text>
+        <view class="type-badge" wx:if="{{orderCount.waitReceive > 0}}">{{orderCount.waitReceive}}</view>
+      </view>
+      <view class="order-type" bindtap="goOrderList" data-status="3">
+        <text class="type-icon">✍️</text>
+        <text class="type-name">待评价</text>
+        <view class="type-badge" wx:if="{{orderCount.waitComment > 0}}">{{orderCount.waitComment}}</view>
+      </view>
+      <view class="order-type" bindtap="goOrderList" data-status="4">
+        <text class="type-icon">🔄</text>
+        <text class="type-name">退款/售后</text>
+        <view class="type-badge" wx:if="{{orderCount.afterSale > 0}}">{{orderCount.afterSale}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/address/list">
+      <view class="menu-left">
+        <text class="menu-icon">📍</text>
+        <text class="menu-name">收货地址</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/coupon/list">
+      <view class="menu-left">
+        <text class="menu-icon">🎫</text>
+        <text class="menu-name">优惠券</text>
+        <text class="menu-badge" wx:if="{{couponCount > 0}}">{{couponCount}}张</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/favorite/list">
+      <view class="menu-left">
+        <text class="menu-icon">❤️</text>
+        <text class="menu-name">我的收藏</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/footprint/list">
+      <view class="menu-left">
+        <text class="menu-icon">👣</text>
+        <text class="menu-name">浏览足迹</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="menu-section">
+    <button class="menu-item" open-type="contact">
+      <view class="menu-left">
+        <text class="menu-icon">💬</text>
+        <text class="menu-name">联系客服</text>
+      </view>
+      <text class="arrow">›</text>
+    </button>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/about/about">
+      <view class="menu-left">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-name">关于我们</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/settings/settings">
+      <view class="menu-left">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-name">设置</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

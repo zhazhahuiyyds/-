@@ -1,6 +1,11 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/message/message",
+    "pages/cart/cart",
+    "pages/profile/profile",
+    "pages/profile/edit/edit",
+    "pages/profile/address/list",
     "pages/search/search",
     "pages/product/detail/detail",
     "pages/category/category",
@@ -14,6 +19,30 @@
     "navigationBarBackgroundColor": "#ffffff",
     "backgroundColor": "#f5f5f5",
     "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B6B",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
   },
   "permission": {
     "scope.userLocation": {
