@@ -1,0 +1,116 @@
+/* pages/category/category.wxss */
+
+page {
+  background-color: #f5f5f5;
+  height: 100vh;
+}
+
+.container {
+  height: 100vh;
+}
+
+.category-wrap {
+  display: flex;
+  height: 100vh;
+}
+
+/* 左侧分类 */
+.category-left {
+  width: 180rpx;
+  background-color: #f5f5f5;
+  height: 100vh;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  background-color: #f5f5f5;
+  border-left: 6rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.category-item.active {
+  background-color: #fff;
+  border-left-color: #FF6B6B;
+}
+
+.category-name {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.category-item.active .category-name {
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+/* 右侧商品 */
+.category-right {
+  flex: 1;
+  background-color: #fff;
+  height: 100vh;
+  padding: 20rpx;
+}
+
+/* 分类横幅 */
+.category-banner {
+  position: relative;
+  width: 100%;
+  height: 300rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-title {
+  position: absolute;
+  bottom: 20rpx;
+  left: 20rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 商品列表 */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+/* 加载中 */
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40rpx 0;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.3;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

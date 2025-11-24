@@ -1,0 +1,58 @@
+<!-- 砍价列表页 -->
+<view class="container">
+  <!-- 活动横幅 -->
+  <view class="activity-banner">
+    <image src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=750&h=300&fit=crop" mode="aspectFill" class="banner-image"></image>
+    <view class="banner-content">
+      <text class="banner-title">🔪 砍价免费拿</text>
+      <text class="banner-subtitle">邀请好友帮忙砍，砍到0元免费拿</text>
+    </view>
+  </view>
+
+  <!-- 活动说明 -->
+  <view class="activity-tips">
+    <text class="tips-icon">💡</text>
+    <text class="tips-text">邀请好友越多，砍价越多，最高可砍到0元</text>
+  </view>
+
+  <!-- 砍价商品列表 -->
+  <view class="product-list">
+    <view class="product-item" wx:for="{{productList}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+      <!-- 商品图片 -->
+      <image src="{{item.coverImage}}" mode="aspectFill" class="product-image"></image>
+
+      <!-- 商品信息 -->
+      <view class="product-info">
+        <text class="product-name">{{item.productName}}</text>
+        
+        <!-- 价格 -->
+        <view class="price-box">
+          <view class="bargain-price">
+            <text class="price-label">砍后价</text>
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.bargainPrice}}</text>
+          </view>
+          <text class="original-price">原价¥{{item.price}}</text>
+        </view>
+
+        <!-- 进度 -->
+        <view class="bargain-progress">
+          <view class="progress-bar">
+            <view class="progress-active" style="width: {{item.bargainPercent}}%"></view>
+          </view>
+          <text class="progress-text">已砍{{item.bargainPercent}}%</text>
+        </view>
+
+        <!-- 按钮 -->
+        <button class="btn-bargain">我要砍价</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{productList.length === 0}}">
+    <text class="empty-icon">🔪</text>
+    <text class="empty-text">暂无砍价活动</text>
+    <text class="empty-tip">敬请期待更多优惠活动</text>
+  </view>
+</view>

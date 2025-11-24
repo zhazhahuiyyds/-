@@ -1,0 +1,66 @@
+<!-- 秒杀列表页 -->
+<view class="container">
+  <!-- 活动横幅 -->
+  <view class="activity-banner">
+    <image src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=750&h=300&fit=crop" mode="aspectFill" class="banner-image"></image>
+    <view class="banner-content">
+      <text class="banner-title">⚡ 限时秒杀</text>
+      <text class="banner-subtitle">每天10点准时开抢</text>
+    </view>
+  </view>
+
+  <!-- 倒计时 -->
+  <view class="countdown-box">
+    <text class="countdown-label">距离结束还剩</text>
+    <view class="countdown-time">
+      <text class="time-item">{{hours}}</text>
+      <text class="time-sep">:</text>
+      <text class="time-item">{{minutes}}</text>
+      <text class="time-sep">:</text>
+      <text class="time-item">{{seconds}}</text>
+    </view>
+  </view>
+
+  <!-- 秒杀商品列表 -->
+  <view class="product-list">
+    <view class="product-item" wx:for="{{productList}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+      <!-- 商品图片 -->
+      <view class="product-image-wrap">
+        <image src="{{item.coverImage}}" mode="aspectFill" class="product-image"></image>
+        <view class="discount-badge">{{item.discount}}折</view>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="product-info">
+        <text class="product-name">{{item.productName}}</text>
+        
+        <!-- 价格 -->
+        <view class="price-box">
+          <view class="seckill-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.seckillPrice}}</text>
+          </view>
+          <text class="original-price">¥{{item.price}}</text>
+        </view>
+
+        <!-- 进度条 -->
+        <view class="progress-wrap">
+          <view class="progress-bar">
+            <view class="progress-active" style="width: {{item.salePercent}}%"></view>
+          </view>
+          <text class="progress-text">已抢{{item.salePercent}}%</text>
+        </view>
+
+        <!-- 按钮 -->
+        <button class="btn-seckill" size="mini">立即抢购</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{productList.length === 0}}">
+    <text class="empty-icon">⚡</text>
+    <text class="empty-text">暂无秒杀活动</text>
+    <text class="empty-tip">敬请期待下一场秒杀</text>
+  </view>
+</view>

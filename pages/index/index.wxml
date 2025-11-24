@@ -1,0 +1,92 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索商品</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="page-scroll" bindscrolltolower="onReachBottom">
+    <!-- 轮播图 -->
+    <view class="banner-section" wx:if="{{banners.length > 0}}">
+      <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000">
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <image src="{{item.imageUrl}}" mode="aspectFill" class="banner-image" bindtap="onBannerTap" data-url="{{item.linkUrl}}"></image>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 公告 -->
+    <view class="notice-bar" wx:if="{{notice}}">
+      <text class="notice-icon">📢</text>
+      <swiper class="notice-swiper" vertical autoplay circular interval="3000">
+        <swiper-item wx:for="{{notices}}" wx:key="id">
+          <text class="notice-text">{{item.content}}</text>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 分类导航 -->
+    <view class="category-nav card">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+        <image src="{{item.icon}}" class="category-icon"></image>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 营销活动入口 -->
+    <view class="marketing-section" wx:if="{{marketingEntries.length > 0}}">
+      <view class="marketing-item" wx:for="{{marketingEntries}}" wx:key="type" bindtap="onMarketingTap" data-type="{{item.type}}">
+        <view class="marketing-content" style="background: {{item.bgColor}}">
+          <view class="marketing-info">
+            <text class="marketing-title">{{item.title}}</text>
+            <text class="marketing-desc">{{item.desc}}</text>
+          </view>
+          <text class="marketing-icon">{{item.icon}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门推荐 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">🔥 热门推荐</text>
+        <text class="section-more" bindtap="goProductList" data-type="hot">更多 ></text>
+      </view>
+      <view class="product-grid">
+        <product-card wx:for="{{hotProducts}}" wx:key="id" product="{{item}}" />
+      </view>
+    </view>
+
+    <!-- 新品上市 -->
+    <view class="section" wx:if="{{newProducts.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">✨ 新品上市</text>
+        <text class="section-more" bindtap="goProductList" data-type="new">更多 ></text>
+      </view>
+      <view class="product-grid">
+        <product-card wx:for="{{newProducts}}" wx:key="id" product="{{item}}" />
+      </view>
+    </view>
+
+    <!-- 猜你喜欢 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">💝 猜你喜欢</text>
+      </view>
+      <view class="product-grid">
+        <product-card wx:for="{{recommendProducts}}" wx:key="id" product="{{item}}" />
+      </view>
+      
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{hasMore}}">
+        <text>{{loading ? '加载中...' : '上拉加载更多'}}</text>
+      </view>
+      <view class="load-more" wx:else>
+        <text>没有更多了</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
